@@ -57,7 +57,7 @@ Sistem cetak **nama, IC dan QR pengesahan** sahaja. Benda lain (logo, nama progr
 5. Upload JPG tu ke Google Drive akaun yang sama dengan pemilik Apps Script. Tak perlu share kepada orang lain.
 6. Klik kanan fail > Share > Copy link, dan paste dalam lajur **Template Sijil** tab Program.
 
-Posisi nama dan IC ditetapkan dalam `CONFIG.TEMPLATE_LAYOUT` (`Code.gs`). Nilai sekarang diukur dari design MBJB Okt 2026: nama di 36% tinggi muka surat, IC di 40%, dan QR di bawah sebelah kiri tandatangan. Selagi design baru kekalkan susunan yang sama, tak perlu ubah apa-apa. Kalau susunan berubah, ubah nilai `y` (0 = atas, 1 = bawah) dan test dengan satu respon.
+Posisi nama dan IC ditetapkan dalam `CONFIG.TEMPLATE_LAYOUT` (`Code.gs`). Nilai sekarang diukur dari design MBJB Okt 2026: nama di 36% tinggi muka surat, IC di 40%, dan QR di bawah sebelah kiri tandatangan. Selagi design baru kekalkan susunan yang sama, tak perlu ubah apa-apa. Kalau susunan berubah, isi lajur **H (Posisi Nama, IC)** tab Program untuk program tu, contohnya `0.332, 0.371` (tengah baris nama, tengah baris IC; 0 = atas, 1 = bawah). Tak perlu ubah kod atau deploy semula. Test dengan satu respon selepas ubah.
 
 Font nama dan IC ialah **Cinzel** (Google Fonts), yang paling hampir dengan font dalam design Canva tu. Kalau nak sama 100%, tukar font teks nama dalam Canva kepada Cinzel juga.
 

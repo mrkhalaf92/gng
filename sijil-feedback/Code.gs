@@ -67,7 +67,7 @@ const SOALAN_TEKS = [
 const SHEET_PROGRAM = 'Program';
 const SHEET_RESPON = 'Respon';
 const PROGRAM_HEADERS = ['Kod', 'Nama Program', 'Tarikh', 'Tempat', 'Aktif', 'Soalan Refleksi (pilihan)',
-  'Template Sijil (link gambar Google Drive, pilihan)'];
+  'Template Sijil (link gambar Google Drive, pilihan)', 'Posisi Nama, IC (pilihan, cth: 0.33, 0.37)'];
 const BULAN = ['Januari', 'Februari', 'Mac', 'April', 'Mei', 'Jun', 'Julai',
   'Ogos', 'September', 'Oktober', 'November', 'Disember'];
 
@@ -198,6 +198,7 @@ function setupSheets() {
     prog.autoResizeColumns(1, 5);
     prog.setColumnWidth(6, 400);
     prog.setColumnWidth(7, 300);
+    prog.setColumnWidth(8, 220);
   }
 
   let resp = ss.getSheetByName(SHEET_RESPON);
@@ -269,7 +270,7 @@ function findProgram_(kod) {
   const sheet = getSheet_(SHEET_PROGRAM);
   const last = sheet.getLastRow();
   if (last < 2) return null;
-  const rows = sheet.getRange(2, 1, last - 1, 7).getValues();
+  const rows = sheet.getRange(2, 1, last - 1, 8).getValues();
   for (let i = 0; i < rows.length; i++) {
     const r = rows[i];
     if (String(r[0]).trim().toUpperCase() === kod) {
@@ -282,6 +283,7 @@ function findProgram_(kod) {
         aktif: aktifRaw === true || /^(ya|y|true|aktif)$/i.test(String(aktifRaw).trim()),
         refleksi: String(r[5] || '').trim(),
         template: String(r[6] || '').trim(),
+        posisi: String(r[7] || '').trim(),
       };
     }
   }
@@ -341,9 +343,26 @@ function buildCert_(prog, nama, ic, id, reissued) {
     signTitle: CONFIG.SIGNATORY_TITLE,
     verifyUrl: ScriptApp.getService().getUrl() + '?verify=' + encodeURIComponent(id),
     template: prog.template ? loadTemplate_(prog.template) : null,
-    layout: CONFIG.TEMPLATE_LAYOUT,
+    layout: layoutFor_(prog.posisi),
     reissued: reissued,
   };
+}
+
+/**
+ * Layout template untuk satu program. Lajur H tab Program boleh tetapkan posisi
+ * tengah baris nama dan IC (pecahan tinggi gambar), cth "0.33, 0.37".
+ */
+function layoutFor_(posisi) {
+  const L = JSON.parse(JSON.stringify(CONFIG.TEMPLATE_LAYOUT));
+  const m = String(posisi || '').match(/^\s*(0?\.\d+)\s*[,;\/ ]\s*(0?\.\d+)\s*$/);
+  if (m) {
+    const yNama = Number(m[1]), yIc = Number(m[2]);
+    if (yNama > 0.05 && yNama < 0.95 && yIc > 0.05 && yIc < 0.95) {
+      L.nama.y = yNama;
+      L.ic.y = yIc;
+    }
+  }
+  return L;
 }
 
 /** Baca gambar template dari Drive (link atau ID) dan pulangkan sebagai data URL. */
