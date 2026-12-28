@@ -1,0 +1,91 @@
+# Design: Landing page Usolli Dewasa & Kanak-kanak, Taman Melati
+
+Status: menunggu kelulusan. Sumber fakta dan copy: `landing-page-usolli-taman-melati.md` yang diberi pengguna (disalin ke `usolli-taman-melati/brief.md` semasa bina). Kalau dokumen ini bercanggah dengan brief tentang fakta atau copy, brief menang.
+
+## Tujuan
+
+Bengkel solat awam sehari di Masjid Salahuddin Al-Ayyubi, Taman Melati. Pengunjung daftar melalui satu page. Sasaran utama ibu bapa yang belajar bersama anak, kedua orang dewasa. Jabatan dan agensi boleh hantar staff ke bengkel dewasa yang sama.
+
+- **Matlamat:** daftar terus dari telefon, jumlah yuran jelas sebelum hantar, lead jabatan boleh di-follow-up.
+- **Bukan matlamat:** page khas agensi, dashboard admin, login, payment gateway pada versi pertama.
+- **Gagal kalau:** kurungan `[...]` terpapar kepada orang awam, fakta direka, data kanak-kanak terdedah, atau tempat terlebih jual.
+
+## Pendekatan
+
+1. **Satu page, borang dua pilihan (dipilih pengguna).** Satu link, satu tempat update. Mesej jabatan kurang kuat berbanding page khas.
+2. Dua page berasingan. Mesej lebih tepat, tapi dua tempat kena update.
+3. Page asal dengan butang WhatsApp untuk jabatan. Cepat, tapi lead jabatan tak direkod.
+
+## Page
+
+Susunan dan copy ikut Bahagian B brief: hero, masalah, apa itu Usolli, dua bengkel, atur cara (dua tab), yuran dan kalkulator, **Hantar staff anda (baru)**, penganjur, testimoni, soalan lazim, borang, penutup, footer. Butang "Daftar sekarang" melekat di bawah skrin telefon dan hilang bila borang kelihatan.
+
+Rupa ikut brief: latar gelap, teal `#2BBBB5`, emas `#E8B53A` untuk butang sahaja, Montserrat dan Open Sans, isi minimum 16px. Font dihoskan sendiri. Logo dan gambar peserta dewasa diambil daripada page Usolli sedia ada milik GNG; tiada gambar kanak-kanak sehingga ada kebenaran ibu bapa.
+
+Copy seksyen baru:
+
+> **Hantar staff anda**
+> Jabatan, agensi dan syarikat boleh hantar staff ke bengkel dewasa ini. Beritahu kami bilangan staff, dan pasukan kami akan hubungi anda dengan sebut harga.
+> Butang: Daftar untuk jabatan
+
+## Borang
+
+```
+[ Diri sendiri / keluarga ]   [ Jabatan / syarikat ]
+```
+
+**Diri sendiri / keluarga** ikut medan dan peraturan brief. Medan nama, umur dan jantina muncul ikut bilangan yang dipilih. Pendaftar yang membawa kanak-kanak mesti mengesahkan dia ibu bapa atau penjaga.
+
+**Jabatan / syarikat:** nama pegawai, jabatan atau syarikat, No. WhatsApp, emel, bilangan staff, catatan (pilihan), persetujuan. Nama staff tidak diminta di sini.
+
+- Kadar jabatan ikut jadual dewasa (3 ke atas RM115); anggaran dipaparkan sebagai anggaran.
+- Pertanyaan jabatan tidak memegang tempat sehingga GNG menukar statusnya kepada "Sah" dalam Sheet.
+- Butang seksyen jabatan membuka pilihan jabatan terus.
+
+**Selepas hantar:** page tunggu jawapan server, kemudian papar ringkasan, nombor rujukan, jumlah yang dikira server dan butang WhatsApp dengan mesej siap. Kalau hantar gagal, isian kekal dan ralat jelas dipaparkan; jangan papar berjaya. Mesej WhatsApp tidak membawa nama atau umur kanak-kanak.
+
+**Bayaran:** versi pertama melalui arahan pasukan GNG di WhatsApp, sama seperti bengkel sedia ada. Event "bayaran selesai" hanya boleh dijejak selepas ada gateway.
+
+## Server dan data
+
+Google Apps Script dengan Google Sheet **private** (bukan Publish to Web), sama jenis seperti page asal.
+
+- Semak semua medan, umur 6 hingga 13, had panjang teks, dan kira semula yuran. Angka dari browser diabaikan.
+- `LockService` semasa semak kapasiti dan simpan. Had 300 dewasa dan 100 kanak-kanak. Pendaftaran keluarga memegang tempat sehingga statusnya "Batal".
+- Page boleh minta status buka atau penuh sahaja. Tiada endpoint yang memulangkan data peserta.
+- ID pendaftaran dari browser menghalang rekod berganda bila orang tekan dua kali atau cuba semula.
+- Teks yang bermula dengan `=`, `+`, `-`, `@` dijadikan teks biasa. Ada medan perangkap untuk bot.
+- Tab berasingan: Pendaftaran, Peserta, Jabatan.
+- Kod sumber `s`, UTM dan kod rujukan `r` disimpan seperti page asal.
+
+## Privasi
+
+- Notis privasi dalam page: apa dikumpul, tujuan, siapa boleh lihat, tempoh simpan dan cara minta padam. Tempoh cadangan: padam 90 hari selepas program.
+- Alahan dan keperluan khas ialah maklumat kesihatan, jadi ada ayat persetujuan sendiri bila medan itu diisi.
+- Tiada nombor kad pengenalan. Pixel tidak menerima nama, telefon atau data kanak-kanak.
+
+## Tetapan dan maklumat belum ada
+
+Semua fakta sesi duduk dalam satu fail tetapan. Seksyen, soalan atau pixel yang belum ada maklumat disembunyikan automatik.
+
+**Wajib sebelum live:** tarikh, tarikh tutup pendaftaran, No. WhatsApp, URL Apps Script. Selagi kosong, borang tidak menerima pendaftaran.
+
+**Boleh menyusul:** bahan atau sijil, penceramah, testimoni, jawapan uzur, refund, parking, pixel, bahan tambahan untuk dibawa.
+
+**Anak sahaja:** belum dijawab. Sementara itu borang perlukan sekurang-kurangnya seorang dewasa dan soalan lazim itu disembunyikan; satu tetapan menukarnya.
+
+Bukti peserta kekal "lebih 10,000" seperti brief, walaupun page asal memaparkan 12,256.
+
+## Fail
+
+`usolli-taman-melati/`: `index.html`, `tetapan.js`, `yuran.js`, `app.js`, `gaya.css`, `aset/`, `server/Code.gs`, `brief.md`, dan panduan pasang ringkas. HTML, CSS dan JavaScript biasa, tiada build step.
+
+## Ujian
+
+- Enam contoh yuran dalam brief, di page dan di server.
+- Server: umur luar had, medan kosong, kapasiti tepat penuh dan terlebih, hantar berganda, angka yuran dipalsukan, teks formula.
+- Browser pada saiz telefon dan desktop: dua pilihan borang, tab, kalkulator, ralat server, tetapan kosong tidak memaparkan kurungan.
+
+## Diserahkan kepada pembina
+
+Jarak, saiz, animasi ringan, susunan kad, dan ayat mesej ralat.
