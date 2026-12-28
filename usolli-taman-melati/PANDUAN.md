@@ -10,9 +10,12 @@
 "Anyone" hanya membenarkan orang hantar borang. Sheet kekal private dan tiada data peserta dipulangkan.
 Kalau `Code.gs` diubah kemudian: Deploy > Manage deployments > Edit > **New version**, supaya URL kekal sama.
 
-## 2. Naikkan page
-Upload `index.html`, `gaya.css`, `tetapan.js`, `yuran.js`, `app.js` dan folder `aset` ke folder `usolli-taman-melati` pada gengngajiglobal.my. Jangan upload `server`, `ujian` dan `brief.md`.
-Kalau alamat lain digunakan, tukar `og:image` dalam `index.html`.
+## 2. Naikkan page (Netlify)
+1. Log masuk Netlify, buka halaman Projects, dan tarik zip page ke ruang upload. Zip mesti ada `index.html` di lapisan paling atas.
+2. Tukar nama project kepada `usolli-tamanmelati`. Kalau nama lain digunakan, tukar `og:image` dalam `index.html`.
+3. Untuk update: buka project yang sama > Deploys, dan tarik zip baru. Jangan buat project baru, sebab link akan berubah.
+
+Jangan upload `server`, `ujian` dan `brief.md`.
 
 ## 3. Uji sebelum kongsi
 Buat satu pendaftaran keluarga dan satu jabatan dari telefon. Semak Sheet dan WhatsApp, kemudian padam baris ujian dalam ketiga-tiga tab.
