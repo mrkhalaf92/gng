@@ -68,7 +68,7 @@ section[id]{scroll-margin-top:0}
 @media(min-width:760px){
   .masalah,.dua{grid-template-columns:1fr 1fr;gap:4rem}
   .galeri{grid-auto-flow:row;grid-template-columns:repeat(3,1fr);overflow:visible}
-  .galeri.empat{grid-template-columns:repeat(2,1fr)}
+  .tujuh img:first-child{grid-column:1/-1;aspect-ratio:2/1}
   .tiga{grid-template-columns:repeat(3,1fr);gap:2.5rem}
 }
 

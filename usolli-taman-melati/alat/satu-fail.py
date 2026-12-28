@@ -5,7 +5,7 @@ os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 def data(p):
     if p.endswith('.woff2'):
         return 'data:font/woff2;base64,' + base64.b64encode(open(p, 'rb').read()).decode()
-    b = io.BytesIO(); Image.open(p).save(b, 'WEBP', quality=74, method=6)
+    b = io.BytesIO(); Image.open(p).save(b, 'WEBP', quality=70, method=6)
     return 'data:image/webp;base64,' + base64.b64encode(b.getvalue()).decode()
 def baca(p): return open(p, encoding='utf-8').read()
 s = baca('index.html')
