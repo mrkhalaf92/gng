@@ -9,7 +9,7 @@ var TETAPAN = {
     { kod: 'khalaf', nama: 'Ust Khalaf', wa: '60182027396', papar: '018-202 7396' },
     { kod: 'ridzwan', nama: 'Ust Ridzwan', wa: '60178846727', papar: '017-884 6727' }
   ],
-  termasukLain: '',                          // cth: 'sijil penyertaan'
+  termasukLain: 'Kit Peserta untuk dewasa dan kanak-kanak (workbook, pen eksklusif dan woven beg)',
   penceramah: [],                            // { nama: '', gambar: 'aset/x.jpg', latar: '' }
   testimoni: [],                             // { petikan: '', nama: '' } dengan kebenaran peserta
   bakiBayaran: 'Baki deposit perlu dijelaskan sebelum 25 Januari 2027.',

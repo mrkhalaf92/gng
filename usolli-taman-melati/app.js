@@ -57,6 +57,17 @@
     if (a.getAttribute('href') === '#privasi') $('#privasi').open = true;
   });
 
+  /* Gambar bergerak: salinan kedua buat pusingan tidak putus. Kalau peranti minta kurang gerakan, leret sendiri. */
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) $$('[data-reel]').forEach(function (r) {
+    var l = r.firstElementChild;
+    Array.prototype.slice.call(l.children).forEach(function (f) {
+      var s = f.cloneNode(true); s.setAttribute('aria-hidden', 'true'); s.firstElementChild.alt = ''; l.appendChild(s);
+    });
+    var b = el('button', { type: 'button', 'class': 'henti-btn' }, 'Hentikan gambar');
+    b.addEventListener('click', function () { b.textContent = r.classList.toggle('henti') ? 'Gerakkan gambar' : 'Hentikan gambar'; });
+    r.after(b);
+  });
+
   /* Bilangan peserta: kalkulator dan borang berkongsi angka yang sama */
   var borang = $('#borang'), F = borang.elements;
   var bil = { dewasa: 1, kanak: 0 }, penuh = { dewasa: false, kanak: false };

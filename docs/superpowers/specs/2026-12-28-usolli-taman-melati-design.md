@@ -22,6 +22,8 @@ Susunan dan copy ikut Bahagian B brief: hero, masalah, apa itu Usolli, dua bengk
 
 Rupa (dikemas kini 28/12/2026 atas permintaan pengguna) ikut page Usolli rasmi, menggantikan palet teal dalam brief: hijau gelap, emas dan krim; Lora untuk tajuk, Montserrat untuk butang, Open Sans untuk isi. Page dibuka dengan papan "Solat Sempurna", soalan untuk dewasa, soalan untuk anak, satu ayat penyataan, dan kad daftar ringkas yang membawa maklumat ke borang penuh. Kad itu tidak menghantar apa-apa. Selepasnya "Semua Yang Anda Perlu Tahu". Atur cara dewasa di kiri dan kanak-kanak di kanan, bertindan pada telefon.
 
+Jalur angka (17,862 peserta, ikut page rasmi 28/12/2026) dan galeri bergerak dewasa ikut page rasmi. Galeri anak guna gaya sendiri: hijau, huruf bulat, bingkai lengkung. Kedua-duanya boleh dihentikan, dan tidak bergerak bila peranti minta kurang gerakan. Kit Peserta termasuk untuk dewasa dan kanak-kanak.
+
 Gambar kanak-kanak digunakan selepas pengguna mengesahkan kebenaran ibu bapa. Gambar yang menunjukkan tag nama tidak digunakan.
 
 ## Borang
@@ -72,7 +74,7 @@ Semua fakta sesi duduk dalam satu fail tetapan. Seksyen, soalan atau pixel yang 
 
 **Anak sahaja:** dibenarkan. Pendaftar tetap ibu bapa atau penjaga, dan perlu sahkan.
 
-Bukti peserta: 12,256, ikut page asal. Ini menggantikan "lebih 10,000" dalam brief.
+Bukti peserta: 17,862, ikut page asal. Ini menggantikan "lebih 10,000" dalam brief.
 
 ## Fail
 

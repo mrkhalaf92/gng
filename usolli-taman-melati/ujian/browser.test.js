@@ -6,8 +6,8 @@ const AKAR = path.join(__dirname, '..'), API = 'https://api.test/exec', GAMBAR =
 const JENIS = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.jpg': 'image/jpeg', '.png': 'image/png', '.woff2': 'font/woff2' };
 let b; test.before(async () => { b = await chromium.launch(); }); test.after(() => b.close());
 
-async function buka({ lebar = 390, api = API, now = '2027-01-10T10:00:00+08:00', q = '', s = sedia(now), gagal = { n: 0 } } = {}) {
-  const c = await b.newContext({ viewport: { width: lebar, height: 844 }, reducedMotion: 'reduce' }), p = await c.newPage();
+async function buka({ lebar = 390, api = API, now = '2027-01-10T10:00:00+08:00', q = '', s = sedia(now), gagal = { n: 0 }, gerakan = 'reduce' } = {}) {
+  const c = await b.newContext({ viewport: { width: lebar, height: 844 }, reducedMotion: gerakan }), p = await c.newPage();
   p.setDefaultTimeout(6000);
   p.ralat = []; p.on('pageerror', e => p.ralat.push(e.message)); p.on('console', m => { if (m.type() === 'error' && !/ERR_FAILED/.test(m.text())) p.ralat.push(m.text()); });
   await p.clock.setFixedTime(new Date(now));
@@ -46,7 +46,7 @@ for (const lebar of [360, 390, 744, 1280]) test('rupa pada lebar ' + lebar, asyn
   assert.equal(await p.evaluate(() => document.documentElement.scrollWidth), lebar);
   const t = await p.evaluate(() => document.body.innerText);
   assert.doesNotMatch(t, /\[[A-Z]|undefined|null|NaN/);
-  assert.match(t, /12,256/);
+  assert.match(t, /17,862/);
   assert.equal(await p.locator('text=Penceramah').isVisible(), false);
   await p.evaluate(async () => { for (const i of document.images) { i.loading = 'eager'; await i.decode(); } });
   const [kiri, kanan] = await p.locator('.tentatif > div').evaluateAll(e => e.map(x => x.getBoundingClientRect()));
@@ -73,6 +73,16 @@ test('kad di atas: semak, kemudian bawa maklumat ke borang tanpa hantar', async 
   assert.equal(await p.locator('#senarai-kanak .peserta').count(), 1);
   assert.equal(await p.evaluate(() => document.activeElement.id), 'dewasa1-jantina');
   assert.equal(s.tabs.Pendaftaran, undefined);
+});
+test('gambar bergerak: pusingan digandakan dan boleh dihentikan', async () => {
+  const diam = (await buka()).p;
+  assert.equal(await diam.locator('[data-reel] figure').count(), 14);
+  assert.equal(await diam.locator('.henti-btn').count(), 0);
+  const { p } = await buka({ gerakan: 'no-preference' });
+  assert.deepEqual(await p.locator('[data-reel]').evaluateAll(r => r.map(x => [x.querySelectorAll('figure').length, x.querySelectorAll('figure[aria-hidden]').length])), [[12, 6], [16, 8]]);
+  const gerak = () => p.locator('.reel-anak .landasan').evaluate(e => getComputedStyle(e).animationPlayState);
+  assert.equal(await gerak(), 'running');
+  await p.click('.reel-anak .henti-btn'); assert.equal(await gerak(), 'paused');
 });
 test('kira yuran: ramai dewasa dan anak, terus dibawa ke borang', async () => {
   const { p } = await buka();
