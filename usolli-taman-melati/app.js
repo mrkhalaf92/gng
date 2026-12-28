@@ -220,6 +220,8 @@
   /* Pendaftar dewasa biasanya peserta pertama. Isi sekali sahaja, masih boleh ditukar. */
   F.nama.addEventListener('change', function () { var i = $('#dewasa1-nama'); if (i && !i.value) i.value = F.nama.value.trim(); });
 
+  if (/\.netlify\.app$/.test(location.hostname)) document.documentElement.classList.add('netlify');
+
   /* Butang melekat hilang bila borang atau butang daftar lain kelihatan */
   if ('IntersectionObserver' in window) {
     var nampak = new Set(), io = new IntersectionObserver(function (es) {
