@@ -12,7 +12,7 @@ Kalau `Code.gs` diubah kemudian: Deploy > Manage deployments > Edit > **New vers
 
 ## 2. Naikkan page (Netlify)
 1. Extract zip page. Log masuk Netlify, Projects > Add new project > Deploy manually, dan tarik folder tadi ke ruang upload. `index.html` mesti terus nampak bila folder dibuka.
-2. Tukar nama project kepada `usolli-tamanmelati`. Kalau nama lain digunakan, tukar `og:image` dalam `index.html`.
+2. Tukar nama project kepada `usolli30jan`. Kalau nama lain digunakan, tukar `og:image` dalam `index.html`.
 3. Untuk update: buka project yang sama > Deploys, dan tarik folder baru. Jangan buat project baru, sebab link akan berubah. Pelan percuma ada 300 kredit sebulan dan setiap upload guna 15. Bila kredit habis, page dihentikan sampai bulan berikutnya.
 
 Jangan upload `server`, `ujian` dan `brief.md`.
