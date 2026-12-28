@@ -18,15 +18,11 @@ Bengkel solat awam sehari di Masjid Salahuddin Al-Ayyubi, Taman Melati. Pengunju
 
 ## Page
 
-Susunan dan copy ikut Bahagian B brief: hero, masalah, apa itu Usolli, dua bengkel, atur cara (dua tab), yuran dan kalkulator, **Hantar staff anda (baru)**, penganjur, testimoni, soalan lazim, borang, penutup, footer. Butang "Daftar sekarang" melekat di bawah skrin telefon dan hilang bila borang kelihatan.
+Susunan dan copy ikut Bahagian B brief: hero, masalah, apa itu Usolli, dua bengkel, atur cara (kiri dan kanan), yuran dan kalkulator, **Hantar staff anda (baru)**, penganjur, testimoni, soalan lazim, borang, penutup, footer. Butang "Daftar sekarang" melekat di bawah skrin telefon dan hilang bila borang kelihatan.
 
-Rupa ikut brief: latar gelap, teal `#2BBBB5`, emas `#E8B53A` untuk butang sahaja, Montserrat dan Open Sans, isi minimum 16px. Font dihoskan sendiri. Logo dan gambar peserta dewasa diambil daripada page Usolli sedia ada milik GNG; tiada gambar kanak-kanak sehingga ada kebenaran ibu bapa.
+Rupa (dikemas kini 28/12/2026 atas permintaan pengguna) ikut page Usolli rasmi, menggantikan palet teal dalam brief: hijau gelap, emas dan krim; Lora untuk tajuk, Montserrat untuk butang, Open Sans untuk isi. Page dibuka dengan papan "Solat Sempurna", soalan untuk dewasa, soalan untuk anak, satu ayat penyataan, dan kad daftar ringkas yang membawa maklumat ke borang penuh. Kad itu tidak menghantar apa-apa. Selepasnya "Semua Yang Anda Perlu Tahu". Atur cara dewasa di kiri dan kanak-kanak di kanan, bertindan pada telefon.
 
-Copy seksyen baru:
-
-> **Hantar staff anda**
-> Jabatan, agensi dan syarikat boleh hantar staff ke bengkel dewasa ini. Beritahu kami bilangan staff, dan pasukan kami akan hubungi anda dengan sebut harga.
-> Butang: Daftar untuk jabatan
+Gambar kanak-kanak digunakan selepas pengguna mengesahkan kebenaran ibu bapa. Gambar yang menunjukkan tag nama tidak digunakan.
 
 ## Borang
 

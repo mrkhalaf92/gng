@@ -41,7 +41,7 @@ async function isiKeluarga(p, d, k) {
 }
 const jumlah = (p, s) => p.locator(s + ' .jumlah span:last-child').innerText();
 
-for (const lebar of [360, 390, 768, 1280]) test('rupa pada lebar ' + lebar, async () => {
+for (const lebar of [360, 390, 744, 1280]) test('rupa pada lebar ' + lebar, async () => {
   const { p } = await buka({ lebar });
   assert.equal(await p.evaluate(() => document.documentElement.scrollWidth), lebar);
   const t = await p.evaluate(() => document.body.innerText);
@@ -49,6 +49,9 @@ for (const lebar of [360, 390, 768, 1280]) test('rupa pada lebar ' + lebar, asyn
   assert.match(t, /12,256/);
   assert.equal(await p.locator('text=Penceramah').isVisible(), false);
   await p.evaluate(async () => { for (const i of document.images) { i.loading = 'eager'; await i.decode(); } });
+  const [kiri, kanan] = await p.locator('.tentatif > div').evaluateAll(e => e.map(x => x.getBoundingClientRect()));
+  assert.equal(kiri.top === kanan.top && kiri.right <= kanan.left, lebar >= 680);
+  assert.equal(await p.locator('.info > div').count(), 6);
   if (GAMBAR) await p.screenshot({ path: `${GAMBAR}/${lebar}.png`, fullPage: true });
   assert.deepEqual(p.ralat, []);
 });
@@ -58,6 +61,18 @@ test('butang melekat: sorok di hero, muncul di tengah, sorok di borang', async (
   assert.equal(await lihat('.hero .emas'), 'hidden');
   assert.equal(await lihat('.dua'), 'visible');
   assert.equal(await lihat('#borang'), 'hidden');
+});
+test('kad di atas: semak, kemudian bawa maklumat ke borang tanpa hantar', async () => {
+  const { p, s } = await buka();
+  await p.click('#mula [type=submit]'); assert.equal(await p.getAttribute('#m-nama', 'aria-invalid'), 'true');
+  await p.fill('#m-nama', 'Aminah Ali'); await p.fill('#m-wa', '0123456789');
+  await p.click('#mula [data-bilang=kanak] button:last-child');
+  assert.equal(await jumlah(p, '#mula'), 'RM 194');
+  await p.click('#mula [type=submit]');
+  assert.deepEqual([await p.inputValue('#nama'), await p.inputValue('#wa'), await p.inputValue('#dewasa1-nama')], ['Aminah Ali', '0123456789', 'Aminah Ali']);
+  assert.equal(await p.locator('#senarai-kanak .peserta').count(), 1);
+  assert.equal(await p.evaluate(() => document.activeElement.id), 'dewasa1-jantina');
+  assert.equal(s.tabs.Pendaftaran, undefined);
 });
 test('kira yuran: ramai dewasa dan anak, terus dibawa ke borang', async () => {
   const { p } = await buka();
@@ -118,5 +133,5 @@ test('tukar bilangan tidak padam nama; borang kosong tunjuk ralat; alahan minta 
 });
 test('API kosong: borang tidak boleh dihantar. Selepas tarikh tutup: borang hilang', async () => {
   const a = await buka({ api: '' }); assert.equal(await a.p.isDisabled('#hantar'), true); assert.match(await a.p.innerText('#notis'), /belum dibuka/);
-  const t = await buka({ now: '2027-01-26T08:00:00+08:00' }); assert.equal(await t.p.locator('#borang').isVisible(), false); assert.match(await t.p.innerText('#notis'), /ditutup/);
+  const t = await buka({ now: '2027-01-26T08:00:00+08:00' }); assert.equal(await t.p.locator('#borang').isVisible(), false); assert.equal(await t.p.locator('#mula').isVisible(), false); assert.match(await t.p.innerText('#notis'), /ditutup/);
 });

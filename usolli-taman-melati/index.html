@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bengkel Solat Dewasa &amp; Kanak-kanak di Taman Melati | Usolli</title>
 <meta name="description" content="Belajar solat secara praktikal bersama anak dalam satu hari. Masjid Salahuddin Al-Ayyubi, Taman Melati. Dewasa dari RM 115, kanak-kanak dari RM 65.">
-<meta name="theme-color" content="#0B1A1C">
+<meta name="theme-color" content="#0C1A17">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ms_MY">
 <meta property="og:title" content="Belajar solat semula, sama-sama dengan anak">
@@ -15,40 +15,70 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="aset/gng-putih.png">
-<link rel="preload" href="aset/montserrat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="aset/lora.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="gaya.css">
 </head>
 <body>
 <a class="langkau" href="#daftar">Terus ke borang</a>
 
+<p class="palang">Pendaftaran ditutup <b data-isi="tarikhTutup">25 Januari 2027</b>. Bengkel Usolli <span data-isi="tarikh">Sabtu, 30 Januari 2027</span>, Taman Melati. <a href="#daftar" data-klik="daftar">Daftar sekarang</a></p>
 <header class="hero">
-  <img class="hero-gambar" src="aset/hero.jpg" alt="Peserta bengkel Usolli mengangkat takbir bersama-sama" width="1200" height="1601" fetchpriority="high">
-  <div class="bungkus hero-dalam">
-    <div class="logo">
+  <img class="hero-gambar" src="aset/hero.jpg" alt="" width="1200" height="1601" fetchpriority="high">
+  <div class="atas">
+    <div class="bungkus logo">
       <img src="aset/gng-putih.png" alt="Geng Ngaji Global" width="360" height="200">
       <img class="logo-usolli" src="aset/usolli.png" alt="Usolli" width="420" height="150">
+      <a class="btn emas" href="#daftar" data-klik="daftar">Daftar sekarang</a>
     </div>
+  </div>
+  <div class="bungkus hero-dalam">
     <div class="hero-teks">
-      <p class="eyebrow">Bengkel solat sehari · Taman Melati</p>
-      <h1>Belajar solat semula, <span class="rapat">sama-sama</span> dengan anak</h1>
-      <p class="besar">Anda di dewan, anak di dewan solat. Dua bengkel praktikal pada hari dan masa yang sama, dibimbing oleh fasi Geng Ngaji Global.</p>
+      <p class="papan"><span>Bengkel bimbingan</span> Solat Sempurna</p>
+      <h1>Dah Lama Kita Solat. <em>Bila Kali Terakhir Ada Orang Semak?</em></h1>
+      <p>Bimbingan sehari bersama tenaga pengajar berpengalaman: bukan hanya teori semata, tetapi dibimbing terus secara praktikal dari wuduk sehingga salam.</p>
+      <p class="soalan-anak">Bagaimana Pula Anak Kita? <em>Sempat Ke Kita Semak Solat Mereka?</em></p>
+      <p class="penyataan">Kali ni, bawa anak sekali. Anda dibimbing di dewan, anak 6 hingga 13 tahun dibimbing di dewan solat, pada hari dan masa yang sama.</p>
       <ul class="fakta">
         <li><b data-isi="tarikh">Sabtu, 30 Januari 2027</b>, 8.30 pagi – 4.30 petang</li>
         <li>Masjid Salahuddin Al-Ayyubi, Taman Melati</li>
         <li>Dewasa dari RM&nbsp;115 · <span class="rapat">Kanak-kanak</span> dari RM&nbsp;65</li>
       </ul>
-      <div class="butang-baris">
-        <a class="btn emas" href="#daftar" data-klik="daftar">Daftar sekarang</a>
-        <a class="btn garis" href="https://wa.me/60182027396" data-wa>Tanya di WhatsApp</a>
-      </div>
     </div>
+    <form class="kad" id="mula" novalidate>
+      <p class="lencana">Ditutup <span data-isi="tarikhTutup">25 Januari 2027</span></p>
+      <h2>Daftar Sekarang</h2>
+      <p>Mula dengan maklumat ringkas ini.</p>
+      <div class="medan"><label for="m-nama">Nama</label><input id="m-nama" maxlength="120" autocomplete="name" placeholder="Nama penuh anda"></div>
+      <div class="medan"><label for="m-wa">No. WhatsApp</label><input id="m-wa" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" placeholder="cth: 012 345 6789"></div>
+      <div class="kira-baris"><span id="md">Dewasa</span><div class="tolak-tambah" data-bilang="dewasa" role="group" aria-labelledby="md"></div></div>
+      <div class="kira-baris"><span id="mk"><span class="rapat">Kanak-kanak</span> <small>6 hingga 13 tahun</small></span><div class="tolak-tambah" data-bilang="kanak" role="group" aria-labelledby="mk"></div></div>
+      <div class="pecahan" data-pecahan aria-live="polite"></div>
+      <button class="btn emas penuh" type="submit">Seterusnya: nama peserta</button>
+      <p class="kad-kaki"><a href="#daftar" data-klik="daftar" data-jenis="jabatan">Daftar untuk jabatan</a> atau <a href="https://wa.me/60182027396" data-wa>tanya di WhatsApp</a></p>
+    </form>
   </div>
 </header>
 
 <main>
+<section class="jalur" id="maklumat">
+  <div class="bungkus">
+    <p class="eyebrow">Maklumat ringkas</p>
+    <h2>Semua Yang Anda Perlu Tahu, <em>Di Sini</em></h2>
+    <p>Tidak perlu tunggu mesej panjang di WhatsApp. Isi borang, pasukan kami hanya sahkan tempat anda.</p>
+    <dl class="info">
+      <div><dt>Tarikh dan masa</dt><dd data-isi="tarikh">Sabtu, 30 Januari 2027</dd><dd>8.30 pagi hingga 4.30 petang</dd></div>
+      <div><dt>Tempat</dt><dd>Masjid Salahuddin Al-Ayyubi, Taman Melati, Kuala Lumpur</dd><dd>Dewasa di dewan, kanak-kanak di dewan solat</dd></div>
+      <div><dt>Yuran</dt><dd>Dewasa RM 125 seorang. Berdua RM 120 seorang, 3 orang ke atas RM 115 seorang.</dd><dd>Kanak-kanak RM 69 seorang, 2 orang ke atas RM 65 seorang.</dd></div>
+      <div><dt>Termasuk</dt><dd>Bimbingan sehari step-by-step, minum pagi dan makan tengah hari<span data-perlu="termasukLain" hidden>, serta <span data-isi="termasukLain"></span></span></dd></div>
+      <div><dt>Tutup pendaftaran</dt><dd data-isi="tarikhTutup">25 Januari 2027</dd><dd>300 tempat dewasa, 100 tempat kanak-kanak</dd></div>
+      <div><dt>Selepas isi borang</dt><dd>Anda dapat nombor rujukan dan butang WhatsApp. Pasukan GNG sahkan tempat dan beri arahan bayaran.</dd></div>
+    </dl>
+  </div>
+</section>
+
 <section class="bungkus masalah">
   <div>
-    <h2>Kali terakhir ada orang semak solat kita, bila agaknya?</h2>
+    <h2>Belajar masa sekolah, lepas tu dah tak disemak</h2>
     <p>Ramai antara kita belajar solat masa sekolah rendah. Lepas tu kita buat ikut apa yang kita ingat, dan jarang ada orang tengok balik betul ke tidak.</p>
   </div>
   <div>
@@ -122,14 +152,12 @@
   </div>
 </section>
 
-<section class="bungkus sempit">
+<section class="bungkus" id="tentatif">
   <h2>Perjalanan hari tu</h2>
-  <div class="tabs" role="tablist" aria-label="Atur cara">
-    <button type="button" role="tab" id="tab-d" aria-controls="jadual-d" aria-selected="true">Dewasa</button>
-    <button type="button" role="tab" id="tab-k" aria-controls="jadual-k" aria-selected="false" tabindex="-1">Kanak-kanak</button>
-  </div>
-  <div role="tabpanel" id="jadual-d" aria-labelledby="tab-d">
-    <table class="jadual"><thead class="sr"><tr><th>Masa</th><th>Aktiviti</th></tr></thead><tbody>
+  <div class="tentatif">
+    <div>
+      <h3 id="t-d">Versi dewasa <small>Di dewan</small></h3>
+    <table class="jadual" aria-labelledby="t-d"><thead class="sr"><tr><th>Masa</th><th>Aktiviti</th></tr></thead><tbody>
       <tr><td>8.30 – 9.00 pagi</td><td>Pendaftaran</td></tr>
       <tr><td>9.00 – 9.30 pagi</td><td>Pembukaan dan ice breaking</td></tr>
       <tr class="utama"><td>9.30 – 10.30 pagi</td><td>Konsep Solat Sempurna</td></tr>
@@ -141,9 +169,10 @@
       <tr class="utama"><td>3.45 – 4.15 petang</td><td>Penghayatan Solat Sempurna</td></tr>
       <tr><td>4.15 – 4.30 petang</td><td>Penutup</td></tr>
     </tbody></table>
-  </div>
-  <div role="tabpanel" id="jadual-k" aria-labelledby="tab-k" hidden>
-    <table class="jadual"><thead class="sr"><tr><th>Masa</th><th>Aktiviti</th></tr></thead><tbody>
+    </div>
+    <div>
+      <h3 id="t-k">Versi <span class="rapat">kanak-kanak</span> <small>Di dewan solat</small></h3>
+    <table class="jadual" aria-labelledby="t-k"><thead class="sr"><tr><th>Masa</th><th>Aktiviti</th></tr></thead><tbody>
       <tr><td>8.30 – 9.00 pagi</td><td>Pendaftaran</td></tr>
       <tr><td>9.00 – 9.30 pagi</td><td>Pembukaan dan ice breaking</td></tr>
       <tr class="utama"><td>9.30 – 10.15 pagi</td><td>Praktikal Wuduk</td></tr>
@@ -155,6 +184,7 @@
       <tr><td>3.45 – 4.15 petang</td><td>Kuiz dan rumusan</td></tr>
       <tr><td>4.15 – 4.30 petang</td><td>Penutup dan ibu bapa ambil anak</td></tr>
     </tbody></table>
+    </div>
   </div>
 </section>
 

@@ -57,16 +57,6 @@
     if (a.getAttribute('href') === '#privasi') $('#privasi').open = true;
   });
 
-  /* Tab atur cara */
-  var tabs = $$('[role=tab]');
-  function bukaTab(t) {
-    tabs.forEach(function (x) { var on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; $('#' + x.getAttribute('aria-controls')).hidden = !on; });
-  }
-  tabs.forEach(function (t, i) {
-    t.addEventListener('click', function () { bukaTab(t); });
-    t.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { var n = tabs[1 - i]; bukaTab(n); n.focus(); } });
-  });
-
   /* Bilangan peserta: kalkulator dan borang berkongsi angka yang sama */
   var borang = $('#borang'), F = borang.elements;
   var bil = { dewasa: 1, kanak: 0 }, penuh = { dewasa: false, kanak: false };
@@ -119,7 +109,7 @@
     $('#medan-penjaga').hidden = !bil.kanak;
     $('#medan-kesihatan').hidden = !F.alahan.value.trim();
     $('#salah-bilangan').textContent = '';
-    pecahan($('[data-pecahan]'), bil.dewasa, bil.kanak, 'Deposit 50%');
+    $$('[data-pecahan]').forEach(function (k) { pecahan(k, bil.dewasa, bil.kanak, 'Deposit 50%'); });
     var j = jenis(), pb = $('[data-pecahan-borang]');
     $$('[data-untuk]').forEach(function (e) { e.hidden = e.dataset.untuk !== j; });
     if (j === 'keluarga') pecahan(pb, bil.dewasa, bil.kanak, F.bayar.value === 'deposit' ? 'Bayar sekarang (50%)' : '');
@@ -140,12 +130,14 @@
     if (mesej) { input.setAttribute('aria-invalid', 'true'); input.setAttribute('aria-describedby', s.id); }
     else { input.removeAttribute('aria-invalid'); input.removeAttribute('aria-describedby'); }
   }
+  var SALAH_WA = 'Semak nombor ini, contoh 012 345 6789.';
+  function waSah(v) { return /^601\d{8,9}$/.test(v.replace(/\D/g, '').replace(/^0/, '60')); }
   function semak() {
     var pertama = null, jb = jenis() === 'jabatan';
     function uji(input, ok, mesej) { tanda(input, ok ? '' : mesej); if (!ok && !pertama) pertama = input; }
     if (jb) uji(F.organisasi, F.organisasi.value.trim().length > 1, 'Isi nama jabatan atau syarikat.');
     uji(F.nama, F.nama.value.trim().length > 1, 'Isi nama anda.');
-    uji(F.wa, /^601\d{8,9}$/.test(F.wa.value.replace(/\D/g, '').replace(/^0/, '60')), 'Semak nombor ini, contoh 012 345 6789.');
+    uji(F.wa, waSah(F.wa.value), SALAH_WA);
     var em = F.emel.value.trim();
     uji(F.emel, em ? /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em) : !jb, em ? 'Semak alamat emel ini.' : 'Isi emel untuk kami hantar sebut harga.');
     if (jb) { var s = Number(F.staff.value); uji(F.staff, s >= 1 && s <= 300 && s % 1 === 0, 'Isi bilangan staff, 1 hingga 300.'); }
@@ -218,7 +210,23 @@
     if (['staff', 'alahan', 'bayar', 'jenis'].indexOf(t.name) > -1) segar();
   });
   /* Pendaftar dewasa biasanya peserta pertama. Isi sekali sahaja, masih boleh ditukar. */
-  F.nama.addEventListener('change', function () { var i = $('#dewasa1-nama'); if (i && !i.value) i.value = F.nama.value.trim(); });
+  function isiPertama() { var i = $('#dewasa1-nama'); if (i && !i.value) i.value = F.nama.value.trim(); }
+  F.nama.addEventListener('change', isiPertama);
+
+  /* Kad di atas hanya memulakan borang. Tiada apa dihantar dari sini. */
+  var mula = $('#mula'), mNama = $('#m-nama'), mWa = $('#m-wa');
+  mula.addEventListener('input', function (e) { if (e.target.getAttribute('aria-invalid')) tanda(e.target, ''); });
+  mula.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var n = mNama.value.trim().length > 1, w = waSah(mWa.value);
+    tanda(mNama, n ? '' : 'Isi nama anda.'); tanda(mWa, w ? '' : SALAH_WA);
+    if (!n || !w) { (n ? mWa : mNama).focus(); return; }
+    F.nama.value = mNama.value.trim(); F.wa.value = mWa.value;
+    [F.nama, F.wa].forEach(function (i) { tanda(i, ''); });
+    tukarJenis('keluarga'); isiPertama(); jejak('klik_daftar', 'KlikDaftar', 'ClickButton');
+    var i = $$('.peserta [data-p]').filter(function (x) { return !x.value; })[0] || F.emel;
+    i.focus({ preventScroll: true }); (i.closest('.peserta') || $('#daftar')).scrollIntoView({ block: 'center' });
+  });
 
   if (/\.netlify\.app$/.test(location.hostname)) document.documentElement.classList.add('netlify');
 
@@ -234,7 +242,7 @@
   /* Status pendaftaran */
   function notis(t) { $('#notis').textContent = t; $('#notis').hidden = false; }
   var hubungi = ' Hubungi ' + pegawai.map(function (p) { return p.nama + ' ' + p.papar; }).join(' atau ') + '.';
-  function tutup() { borang.hidden = true; notis('Pendaftaran telah ditutup pada ' + T.tarikhTutup + '.' + hubungi); }
+  function tutup() { borang.hidden = true; $('#mula').hidden = true; notis('Pendaftaran telah ditutup pada ' + T.tarikhTutup + '.' + hubungi); }
   segar();
   if (Date.now() > Date.parse(T.tutup)) tutup();
   else if (!T.api) { $('#hantar').disabled = true; notis('Pendaftaran online belum dibuka.' + hubungi); }
