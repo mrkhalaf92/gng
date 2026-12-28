@@ -96,3 +96,5 @@ Jarak, saiz, animasi ringan, susunan kad, dan ayat mesej ralat.
 ## Perubahan yuran, 28/12/2026
 
 Kanak-kanak RM 89 seorang, 2 orang ke atas RM 85 seorang (sebelum ini RM 69 dan RM 65). Dewasa tidak berubah. Kadar ini mengatasi angka dalam brief. Dewasa di Dewan Utama, kanak-kanak di Dewan Solat.
+
+Umur: dewasa 18 tahun ke atas, kanak-kanak 6 hingga 13 tahun. Umur 14 hingga 17 tidak dibuka untuk sesi ini. Borang tidak meminta umur dewasa, jadi had ini dinyatakan sahaja.
