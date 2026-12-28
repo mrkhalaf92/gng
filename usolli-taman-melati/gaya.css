@@ -157,12 +157,21 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 .pecahan p{margin:0}
 @media(min-width:900px){.yuran{grid-template-columns:1.1fr .9fr;gap:4.5rem;align-items:start}.kira{padding:2rem}}
 
-.staff{display:grid;gap:1rem;justify-items:start;align-items:center}
-.staff p{margin:0}
+.staff{display:grid;gap:2rem}
+.staff>*{min-width:0}
+.staff>img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 70%;border-radius:18px}
+.nilai{margin:1.5rem 0}
+.nilai div{display:grid;grid-template-columns:6.2rem 1fr;gap:1rem;padding:.85rem 0}
+.nilai dt{color:var(--aksen);font:700 1.2rem/1.4 Lora,Georgia,serif}
+.nilai dd{color:var(--isi);font-weight:400;text-align:left}
+.kata{margin:0 0 1.75rem}
+.kata blockquote{color:var(--tajuk);font:italic 600 1.25rem/1.5 Lora,Georgia,serif;text-wrap:pretty}
+.kata figcaption{margin-top:.5rem;color:var(--samar)}
+.staff .kecil{margin:.9rem 0 0}
 .penganjur{display:grid;gap:.5rem;padding-top:0!important}
 .orang{display:flex;gap:1rem;align-items:center;margin-bottom:1rem}.orang img{width:84px;height:84px;object-fit:cover;border-radius:50%}.orang p{margin:0}
 blockquote{margin:0}
-@media(min-width:680px){.staff{grid-template-columns:1fr auto;gap:3rem}.penganjur{grid-template-columns:1fr 1fr;gap:4rem;align-items:start}}
+@media(min-width:680px){.staff{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(1.75rem,5vw,4rem)}.staff{align-items:center}.staff>img{aspect-ratio:4/5;object-position:42% 50%}.penganjur{grid-template-columns:1fr 1fr;gap:4rem;align-items:start}}
 
 fieldset{border:0;padding:0;margin:0;min-width:0}
 .pilih-jenis{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin:1.5rem 0}

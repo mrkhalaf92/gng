@@ -24,6 +24,8 @@ Rupa (dikemas kini 28/12/2026 atas permintaan pengguna) ikut page Usolli rasmi, 
 
 Jalur angka (17,862 peserta, ikut page rasmi 28/12/2026) dan galeri bergerak dewasa ikut page rasmi. Galeri anak guna gaya sendiri: hijau, huruf bulat, bingkai lengkung. Kedua-duanya boleh dihentikan, dan tidak bergerak bila peranti minta kurang gerakan. Kit Peserta termasuk untuk dewasa dan kanak-kanak.
 
+Bahagian staff ditujukan kepada pekerja dan integriti (amanah, disiplin, fokus). Petikan peserta diambil daripada templat kertas cadangan GNG, gambar daripada laman utama GNG.
+
 Gambar kanak-kanak digunakan selepas pengguna mengesahkan kebenaran ibu bapa. Gambar yang menunjukkan tag nama tidak digunakan.
 
 ## Borang
