@@ -79,6 +79,19 @@ h2 em{color:var(--aksen)}
 .info-yuran li{white-space:nowrap}
 .info-yuran dd{margin-top:.6rem;padding:.65rem .7rem;border:1.5px solid var(--emas);border-radius:10px}
 @media(min-width:680px){.info{grid-template-columns:repeat(3,1fr);gap:1rem}.info>div{padding:1.4rem clamp(1rem,2.2vw,1.5rem)}}
+.permata{text-transform:uppercase;letter-spacing:.1em}
+.permata::before,.permata::after{content:"";display:inline-block;width:9px;height:9px;margin:0 .75rem .1em .15rem;background:currentColor;transform:rotate(45deg)}
+.permata::after{margin:0 .15rem .1em .75rem}
+.poster{display:grid;gap:2rem}
+.poster>*{min-width:0}
+.poster>img{width:min(100%,460px);margin-inline:auto;border-radius:18px;box-shadow:0 26px 50px -22px #14231e8c}
+.poster h2 em{display:block}
+.poster .btn{margin-top:.6rem;gap:.6rem}
+.bulat{border-radius:99px}
+.poster .permata{font-size:min(1rem,3.7vw);letter-spacing:.03em;white-space:nowrap}
+.poster .permata::before{margin-right:.5rem}.poster .permata::after{margin-left:.5rem}
+@media(min-width:900px){.poster .permata{letter-spacing:.1em}}
+@media(min-width:680px){.poster{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(1.75rem,5vw,3.75rem);align-items:center}}
 .masalah{display:grid;gap:1.5rem}
 .rasa{list-style:none;padding:0;margin:0 0 1.5rem}
 .rasa li{font:600 1.25rem/1.4 Lora,Georgia,serif;color:var(--tajuk);padding:.8rem 0;border-bottom:1px solid var(--garis)}
@@ -216,8 +229,8 @@ summary::after{content:"+";position:absolute;right:.25rem;top:.75rem;font:500 1.
 [open]>summary::after{content:"–"}
 main>#soalan{background:#fff}
 #soalan h2{max-width:17em;margin-inline:auto;text-align:center}
-#soalan .eyebrow{max-width:none;text-align:center;text-transform:uppercase;letter-spacing:.1em}
-#soalan .eyebrow::before,#soalan .eyebrow::after{content:"";display:inline-block;width:9px;height:9px;margin:0 .85rem .1em;background:currentColor;transform:rotate(45deg)}
+#soalan .eyebrow{max-width:none;text-align:center}
+
 .faq{display:grid;gap:.85rem;max-width:62rem;margin:2.25rem auto 0}
 .faq details{border:1.5px solid var(--garis);border-radius:16px}
 .faq summary{padding:1.15rem 3.5rem 1.15rem 1.4rem;font-weight:700;line-height:1.45}

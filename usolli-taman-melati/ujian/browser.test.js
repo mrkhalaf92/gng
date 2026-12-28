@@ -47,7 +47,7 @@ for (const lebar of [360, 390, 744, 1280]) test('rupa pada lebar ' + lebar, asyn
   const t = await p.evaluate(() => document.body.innerText);
   assert.doesNotMatch(t, /\[[A-Z]|undefined|null|NaN/);
   assert.match(t, /17,862/);
-  assert.equal(await p.locator('text=Penceramah').isVisible(), false);
+  assert.equal(await p.locator('[data-perlu=penceramah]').isVisible(), false);
   await p.evaluate(async () => { for (const i of document.images) { i.loading = 'eager'; await i.decode(); } });
   const [kiri, kanan] = await p.locator('.tentatif > div').evaluateAll(e => e.map(x => x.getBoundingClientRect()));
   assert.equal(kiri.top === kanan.top && kiri.right <= kanan.left, lebar >= 680);
