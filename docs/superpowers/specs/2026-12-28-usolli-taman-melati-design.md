@@ -1,6 +1,6 @@
 # Design: Landing page Usolli Dewasa & Kanak-kanak, Taman Melati
 
-Status: menunggu kelulusan. Sumber fakta dan copy: `landing-page-usolli-taman-melati.md` yang diberi pengguna (disalin ke `usolli-taman-melati/brief.md` semasa bina). Kalau dokumen ini bercanggah dengan brief tentang fakta atau copy, brief menang.
+Status: diluluskan dengan perubahan pada 28/12/2026. Sumber fakta dan copy: `landing-page-usolli-taman-melati.md` yang diberi pengguna (disalin ke `usolli-taman-melati/brief.md` semasa bina). Kalau dokumen ini bercanggah dengan brief tentang fakta atau copy, brief menang.
 
 ## Tujuan
 
@@ -44,7 +44,7 @@ Copy seksyen baru:
 
 **Selepas hantar:** page tunggu jawapan server, kemudian papar ringkasan, nombor rujukan, jumlah yang dikira server dan butang WhatsApp dengan mesej siap. Kalau hantar gagal, isian kekal dan ralat jelas dipaparkan; jangan papar berjaya. Mesej WhatsApp tidak membawa nama atau umur kanak-kanak.
 
-**Bayaran:** versi pertama melalui arahan pasukan GNG di WhatsApp, sama seperti bengkel sedia ada. Event "bayaran selesai" hanya boleh dijejak selepas ada gateway.
+**Bayaran:** versi pertama melalui arahan pasukan GNG di WhatsApp, sama seperti bengkel sedia ada. Pendaftar pilih bayar penuh atau deposit 50% dahulu; server kira deposit dan baki. Yuran tidak dipulangkan, dan ini dinyatakan sebelum butang hantar serta dalam soalan lazim. Tarikh akhir baki belum ditetapkan. Event "bayaran selesai" hanya boleh dijejak selepas ada gateway.
 
 ## Server dan data
 
@@ -68,13 +68,15 @@ Google Apps Script dengan Google Sheet **private** (bukan Publish to Web), sama 
 
 Semua fakta sesi duduk dalam satu fail tetapan. Seksyen, soalan atau pixel yang belum ada maklumat disembunyikan automatik.
 
-**Wajib sebelum live:** tarikh, tarikh tutup pendaftaran, No. WhatsApp, URL Apps Script. Selagi kosong, borang tidak menerima pendaftaran.
+**Sudah disahkan:** Sabtu 30 Januari 2027. Pendaftaran tutup 25 Januari 2027, 11.59 malam. WhatsApp: Ust Khalaf 018-202 7396 (utama) dan Ust Ridzwan 017-884 6727. Pautan `?c=ridzwan` menjadikan Ust Ridzwan yang utama.
 
-**Boleh menyusul:** bahan atau sijil, penceramah, testimoni, jawapan uzur, refund, parking, pixel, bahan tambahan untuk dibawa.
+**Wajib sebelum live:** URL Apps Script. Selagi kosong, borang tidak menerima pendaftaran dan pengunjung diarah ke WhatsApp.
 
-**Anak sahaja:** belum dijawab. Sementara itu borang perlukan sekurang-kurangnya seorang dewasa dan soalan lazim itu disembunyikan; satu tetapan menukarnya.
+**Boleh menyusul:** bahan atau sijil, penceramah, testimoni, jawapan uzur, parking, pixel, bahan tambahan untuk dibawa, tarikh akhir baki.
 
-Bukti peserta kekal "lebih 10,000" seperti brief, walaupun page asal memaparkan 12,256.
+**Anak sahaja:** dibenarkan. Pendaftar tetap ibu bapa atau penjaga, dan perlu sahkan.
+
+Bukti peserta: 12,256, ikut page asal. Ini menggantikan "lebih 10,000" dalam brief.
 
 ## Fail
 
