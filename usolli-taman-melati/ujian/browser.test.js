@@ -67,7 +67,7 @@ test('kad di atas: semak, kemudian bawa maklumat ke borang tanpa hantar', async 
   await p.click('#mula [type=submit]'); assert.equal(await p.getAttribute('#m-nama', 'aria-invalid'), 'true');
   await p.fill('#m-nama', 'Aminah Ali'); await p.fill('#m-wa', '0123456789');
   await p.click('#mula [data-bilang=kanak] button:last-child');
-  assert.equal(await jumlah(p, '#mula'), 'RM 194');
+  assert.equal(await jumlah(p, '#mula'), 'RM 214');
   await p.click('#mula [type=submit]');
   assert.deepEqual([await p.inputValue('#nama'), await p.inputValue('#wa'), await p.inputValue('#dewasa1-nama')], ['Aminah Ali', '0123456789', 'Aminah Ali']);
   assert.equal(await p.locator('#senarai-kanak .peserta').count(), 1);
@@ -88,20 +88,20 @@ test('kira yuran: ramai dewasa dan anak, terus dibawa ke borang', async () => {
   const { p } = await buka();
   for (let i = 0; i < 4; i++) await p.click('#kira [data-bilang=dewasa] button:last-child');
   for (let i = 0; i < 6; i++) await p.click('#kira [data-bilang=kanak] button:last-child');
-  assert.equal(await jumlah(p, '#kira'), 'RM 965');
-  assert.match(await p.innerText('#kira'), /5 dewasa × RM 115[\s\S]*RM 575[\s\S]*6 kanak-kanak × RM 65[\s\S]*RM 390[\s\S]*RM 482\.50/);
+  assert.equal(await jumlah(p, '#kira'), 'RM 1,085');
+  assert.match(await p.innerText('#kira'), /5 dewasa × RM 115[\s\S]*RM 575[\s\S]*6 kanak-kanak × RM 85[\s\S]*RM 510[\s\S]*RM 542\.50/);
   if (GAMBAR) await p.locator('#kira').screenshot({ path: GAMBAR + '/kira.png' });
   await p.click('#kira .btn');
   assert.equal(await p.locator('#senarai-dewasa .peserta').count(), 5);
   assert.equal(await p.locator('#senarai-kanak .peserta').count(), 6);
-  assert.equal(await jumlah(p, '[data-pecahan-borang]'), 'RM 965');
+  assert.equal(await jumlah(p, '[data-pecahan-borang]'), 'RM 1,085');
 });
 test('daftar keluarga dengan deposit; mesej WhatsApp tiada nama anak', async () => {
   const { p, s } = await buka({ q: '?s=th&c=ridzwan' });
   await isiKeluarga(p, 2, 2); await p.check('[value=deposit]');
   await p.click('#hantar'); await p.waitForSelector('#berjaya:not([hidden])');
   const t = await p.innerText('#berjaya');
-  for (const x of ['TM-0001', 'RM 370', 'RM 185', '2 dewasa, 2 kanak-kanak', 'sebelum 25 Januari 2027']) assert.ok(t.includes(x), x);
+  for (const x of ['TM-0001', 'RM 410', 'RM 205', '2 dewasa, 2 kanak-kanak', 'sebelum 25 Januari 2027']) assert.ok(t.includes(x), x);
   const h = decodeURIComponent(await p.getAttribute('#b-wa', 'href'));
   assert.match(h, /wa\.me\/60178846727/); assert.match(h, /TM-0001/); assert.doesNotMatch(h, /RahsiaAnak/);
   assert.ok(s.tabs.Pendaftaran.rows[1].includes('Threads')); assert.ok(s.tabs.Pendaftaran.rows[1].includes('Ust Ridzwan'));
@@ -111,7 +111,7 @@ test('daftar keluarga dengan deposit; mesej WhatsApp tiada nama anak', async () 
 test('anak sahaja', async () => {
   const { p } = await buka(); await isiKeluarga(p, 0, 1);
   await p.click('#hantar'); await p.waitForSelector('#berjaya:not([hidden])');
-  assert.match(await p.innerText('#berjaya'), /RM 69/);
+  assert.match(await p.innerText('#berjaya'), /RM 89/);
 });
 test('jabatan', async () => {
   const { p, s } = await buka();

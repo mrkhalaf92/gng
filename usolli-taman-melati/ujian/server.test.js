@@ -17,14 +17,14 @@ test('server dan page kira yuran sama', () => {
 test('daftar keluarga: simpan, abaikan jumlah palsu, kira deposit', () => {
   const s = sedia();
   const r = s.post({ ...org(2, 2), jumlah: 1, bayar: 'deposit' });
-  assert.deepEqual([r.ok, r.rujukan, r.jumlah, r.deposit, r.baki], [true, 'TM-0001', 370, 185, 185]);
+  assert.deepEqual([r.ok, r.rujukan, r.jumlah, r.deposit, r.baki], [true, 'TM-0001', 410, 205, 205]);
   assert.equal(s.tabs.Pendaftaran.rows.length, 2);
   assert.equal(s.tabs.Peserta.rows.length, 5);
   assert.equal(s.kunci(), 0);
 });
 test('anak sahaja boleh, dengan pengesahan penjaga', () => {
   const s = sedia();
-  assert.equal(s.post(org(0, 1)).jumlah, 69);
+  assert.equal(s.post(org(0, 1)).jumlah, 89);
   assert.equal(s.post({ ...org(0, 1), penjaga: false }).ok, false);
 });
 test('hantar semula id sama tidak menggandakan rekod', () => {

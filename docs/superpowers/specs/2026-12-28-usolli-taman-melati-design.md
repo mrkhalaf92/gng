@@ -91,3 +91,8 @@ Bukti peserta: 17,862, ikut page asal. Ini menggantikan "lebih 10,000" dalam bri
 ## Diserahkan kepada pembina
 
 Jarak, saiz, animasi ringan, susunan kad, dan ayat mesej ralat.
+
+
+## Perubahan yuran, 28/12/2026
+
+Kanak-kanak RM 89 seorang, 2 orang ke atas RM 85 seorang (sebelum ini RM 69 dan RM 65). Dewasa tidak berubah. Kadar ini mengatasi angka dalam brief. Dewasa di Dewan Utama, kanak-kanak di Dewan Solat.

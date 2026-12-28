@@ -20,7 +20,7 @@ var LAJUR = {
 /* Sama seperti yuran.js */
 function kiraYuran(dewasa, kanak) {
   var kadarDewasa = dewasa >= 3 ? 115 : dewasa === 2 ? 120 : 125;
-  var kadarKanak = kanak >= 2 ? 65 : 69;
+  var kadarKanak = kanak >= 2 ? 85 : 89;
   return dewasa * kadarDewasa + kanak * kadarKanak;
 }
 
