@@ -44,7 +44,7 @@ Copy seksyen baru:
 
 **Selepas hantar:** page tunggu jawapan server, kemudian papar ringkasan, nombor rujukan, jumlah yang dikira server dan butang WhatsApp dengan mesej siap. Kalau hantar gagal, isian kekal dan ralat jelas dipaparkan; jangan papar berjaya. Mesej WhatsApp tidak membawa nama atau umur kanak-kanak.
 
-**Bayaran:** versi pertama melalui arahan pasukan GNG di WhatsApp, sama seperti bengkel sedia ada. Pendaftar pilih bayar penuh atau deposit 50% dahulu; server kira deposit dan baki. Yuran tidak dipulangkan, dan ini dinyatakan sebelum butang hantar serta dalam soalan lazim. Tarikh akhir baki belum ditetapkan. Event "bayaran selesai" hanya boleh dijejak selepas ada gateway.
+**Bayaran:** versi pertama melalui arahan pasukan GNG di WhatsApp, sama seperti bengkel sedia ada. Pendaftar pilih bayar penuh atau deposit 50% dahulu; server kira deposit dan baki. Yuran tidak dipulangkan, dan ini dinyatakan sebelum butang hantar serta dalam soalan lazim. Baki perlu dijelaskan sebelum 25 Januari 2027. Event "bayaran selesai" hanya boleh dijejak selepas ada gateway.
 
 ## Server dan data
 
@@ -72,7 +72,7 @@ Semua fakta sesi duduk dalam satu fail tetapan. Seksyen, soalan atau pixel yang 
 
 **Wajib sebelum live:** URL Apps Script. Selagi kosong, borang tidak menerima pendaftaran dan pengunjung diarah ke WhatsApp.
 
-**Boleh menyusul:** bahan atau sijil, penceramah, testimoni, jawapan uzur, parking, pixel, bahan tambahan untuk dibawa, tarikh akhir baki.
+**Boleh menyusul:** bahan atau sijil, penceramah, testimoni, jawapan uzur, parking, pixel, bahan tambahan untuk dibawa.
 
 **Anak sahaja:** dibenarkan. Pendaftar tetap ibu bapa atau penjaga, dan perlu sahkan.
 

@@ -12,7 +12,7 @@ var TETAPAN = {
   termasukLain: '',                          // cth: 'sijil penyertaan'
   penceramah: [],                            // { nama: '', gambar: 'aset/x.jpg', latar: '' }
   testimoni: [],                             // { petikan: '', nama: '' } dengan kebenaran peserta
-  bakiBayaran: '',                           // cth: 'Baki dijelaskan sebelum 25 Januari 2027.'
+  bakiBayaran: 'Baki deposit perlu dijelaskan sebelum 25 Januari 2027.',
   uzur: '',
   parking: '',
   bawaLain: '',

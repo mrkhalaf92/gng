@@ -203,7 +203,7 @@
     dl.textContent = '';
     isi.forEach(function (x) { var d = el('div'); d.appendChild(el('dt', null, x[0])); d.appendChild(el('dd', null, x[1])); dl.appendChild(d); });
     $('#b-tajuk').textContent = jb ? 'Permintaan anda sudah diterima' : 'Pendaftaran anda sudah diterima';
-    $('#b-teks').textContent = jb ? 'Tekan butang di bawah untuk terus berhubung dengan kami. Tempat staff disahkan selepas urusan sebut harga selesai.' : 'Satu langkah lagi: hubungi kami di WhatsApp untuk dapatkan arahan bayaran.';
+    $('#b-teks').textContent = jb ? 'Tekan butang di bawah untuk terus berhubung dengan kami. Tempat staff disahkan selepas urusan sebut harga selesai.' : 'Satu langkah lagi: hubungi kami di WhatsApp untuk dapatkan arahan bayaran.' + (r.deposit && T.bakiBayaran ? ' ' + T.bakiBayaran : '');
     m = 'Assalamualaikum, ' + (jb ? 'saya nak minta sebut harga Bengkel Usolli Taman Melati, ' : 'saya sudah daftar Bengkel Usolli Taman Melati, ') + T.tarikh + '.\n\n' +
       isi.map(function (x) { return x[0] + ': ' + x[1]; }).join('\n') + (jb ? '' : '\n\nMohon arahan bayaran.');
     $('#b-wa').textContent = 'WhatsApp ' + pegawai[0].nama; $('#b-wa').href = wa(pegawai[0], m);

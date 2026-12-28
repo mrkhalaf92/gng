@@ -76,7 +76,7 @@ test('daftar keluarga dengan deposit; mesej WhatsApp tiada nama anak', async () 
   await isiKeluarga(p, 2, 2); await p.check('[value=deposit]');
   await p.click('#hantar'); await p.waitForSelector('#berjaya:not([hidden])');
   const t = await p.innerText('#berjaya');
-  for (const x of ['TM-0001', 'RM 370', 'RM 185', '2 dewasa, 2 kanak-kanak']) assert.ok(t.includes(x), x);
+  for (const x of ['TM-0001', 'RM 370', 'RM 185', '2 dewasa, 2 kanak-kanak', 'sebelum 25 Januari 2027']) assert.ok(t.includes(x), x);
   const h = decodeURIComponent(await p.getAttribute('#b-wa', 'href'));
   assert.match(h, /wa\.me\/60178846727/); assert.match(h, /TM-0001/); assert.doesNotMatch(h, /RahsiaAnak/);
   assert.ok(s.tabs.Pendaftaran.rows[1].includes('Threads')); assert.ok(s.tabs.Pendaftaran.rows[1].includes('Ust Ridzwan'));
