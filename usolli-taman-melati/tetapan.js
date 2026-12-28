@@ -2,6 +2,7 @@
 var TETAPAN = {
   api: 'https://script.google.com/macros/s/AKfycbzIPiaAAR77Vgdpov0ke_hif6sGRzyFadJ2P5PNcko6fzE27kh7X9gK7G9RpcpDwbWx/exec', // Web App Apps Script
   tarikh: 'Sabtu, 30 Januari 2027',
+  tarikhPendek: 'Sabtu, 30 Jan 2027',
   tarikhTutup: '25 Januari 2027',
   tutup: '2027-01-25T23:59:59+08:00',        // sama dengan TUTUP dalam server/Code.gs
   maksSekali: 20,                            // sama dengan MAKS_SEKALI dalam server/Code.gs
