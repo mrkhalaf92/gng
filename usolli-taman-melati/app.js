@@ -111,7 +111,13 @@
     }
   }
   function jenis() { return F.jenis.value; }
+  /* Hari terakhir: baki deposit perlu selesai sebelum hari ini, jadi pilihan deposit disorokkan. */
+  function depositBuka() { return Date.now() < Date.parse(T.depositTamat); }
   function segar() {
+    var dep = depositBuka();
+    if (!dep) F.bayar.value = 'penuh';
+    $$('[data-deposit]').forEach(function (e) { e.hidden = !dep; });
+    $$('[data-hari-akhir]').forEach(function (e) { e.hidden = dep; });
     $$('[data-bilang]').forEach(function (k) {
       var j = k.dataset.bilang, b = $$('button', k);
       $('output', k).textContent = bil[j]; b[0].disabled = bil[j] <= 0; b[1].disabled = penuh[j] || bil[j] >= T.maksSekali;
@@ -120,7 +126,7 @@
     $('#medan-penjaga').hidden = !bil.kanak;
     $('#medan-kesihatan').hidden = !F.alahan.value.trim();
     $('#salah-bilangan').textContent = '';
-    $$('[data-pecahan]').forEach(function (k) { pecahan(k, bil.dewasa, bil.kanak, 'Deposit 50%'); });
+    $$('[data-pecahan]').forEach(function (k) { pecahan(k, bil.dewasa, bil.kanak, dep ? 'Deposit 50%' : ''); });
     var j = jenis(), pb = $('[data-pecahan-borang]');
     $$('[data-untuk]').forEach(function (e) { e.hidden = e.dataset.untuk !== j; });
     if (j === 'keluarga') pecahan(pb, bil.dewasa, bil.kanak, F.bayar.value === 'deposit' ? 'Bayar sekarang (50%)' : '');
@@ -184,6 +190,7 @@
     var ralat = $('#salah-hantar'), btn = $('#hantar');
     if (sibuk || !T.api) return;
     ralat.textContent = '';
+    if (jenis() === 'keluarga' && F.bayar.value === 'deposit' && !depositBuka()) { segar(); ralat.textContent = 'Pilihan deposit sudah tamat. Jumlah di atas ialah bayaran penuh. Tekan hantar sekali lagi kalau setuju.'; return; }
     if (!semak()) return;
     var b = kumpul(), isi = JSON.stringify(b);
     if (isi !== akhir) { akhir = isi; idAkhir = idBaru(); }

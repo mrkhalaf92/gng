@@ -145,3 +145,22 @@ test('API kosong: borang tidak boleh dihantar. Selepas tarikh tutup: borang hila
   const a = await buka({ api: '' }); assert.equal(await a.p.isDisabled('#hantar'), true); assert.match(await a.p.innerText('#notis'), /belum dibuka/);
   const t = await buka({ now: '2027-01-26T08:00:00+08:00' }); assert.equal(await t.p.locator('#borang').isVisible(), false); assert.equal(await t.p.locator('#mula').isVisible(), false); assert.match(await t.p.innerText('#notis'), /ditutup/);
 });
+test('deposit: ada sampai 24 Januari, disorok pada 25 Januari', async () => {
+  const x = await buka({ now: '2027-01-24T23:59:00+08:00' });
+  assert.equal(await x.p.locator('[name=bayar][value=deposit]').isVisible(), true);
+  assert.match(await x.p.innerText('#kira'), /Deposit 50%/);
+  // Page dibuka malam 24, dihantar selepas tengah malam: jumlah penuh ditunjuk dahulu
+  await isiKeluarga(x.p, 1, 0); await x.p.check('[value=deposit]');
+  await x.p.clock.setFixedTime(new Date('2027-01-25T00:01:00+08:00'));
+  await x.p.click('#hantar');
+  assert.match(await x.p.innerText('#salah-hantar'), /deposit sudah tamat/);
+  assert.equal(await x.p.locator('#berjaya').isVisible(), false);
+  await x.p.click('#hantar'); await x.p.waitForSelector('#berjaya:not([hidden])');
+  assert.doesNotMatch(await x.p.innerText('#b-ringkasan'), /Deposit/);
+  const { p } = await buka({ now: '2027-01-25T09:00:00+08:00' });
+  const teks = await p.evaluate(() => { document.querySelectorAll('details').forEach(d => d.open = true); return document.body.innerText; });
+  assert.doesNotMatch(teks, /Deposit 50%|deposit 50%|Baki deposit/);
+  assert.match(teks, /bayaran penuh sahaja/);
+  assert.equal(await p.locator('#borang').isVisible(), true);
+  await p.locator('.bayar').screenshot({ path: process.env.BAYAR || '/dev/null', type: 'png' });
+});

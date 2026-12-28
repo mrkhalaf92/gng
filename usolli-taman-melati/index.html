@@ -228,7 +228,7 @@
       </table>
       <p class="kecil">Yuran untuk setiap orang. Dewasa dan kanak-kanak dikira berasingan.</p>
       <p>Contoh: suami, isteri dan dua anak, RM 410 semuanya.</p>
-      <p>Yuran termasuk minum pagi dan makan tengah hari<span data-perlu="termasukLain" hidden>, serta <span data-isi="termasukLain"></span></span>. Boleh bayar penuh atau deposit 50% dahulu.</p>
+      <p>Yuran termasuk minum pagi dan makan tengah hari<span data-perlu="termasukLain" hidden>, serta <span data-isi="termasukLain"></span></span>. <span data-deposit>Boleh bayar penuh atau deposit 50% dahulu.</span><span data-hari-akhir hidden>Hari terakhir pendaftaran: bayaran penuh sahaja.</span></p>
     </div>
     <div class="kira" id="kira">
       <h3>Kira yuran anda</h3>
@@ -304,7 +304,8 @@
         <fieldset class="medan bayar">
           <legend>Cara bayaran</legend>
           <label><input type="radio" name="bayar" value="penuh" checked> <span>Bayar penuh</span></label>
-          <label><input type="radio" name="bayar" value="deposit"> <span>Deposit 50% dahulu</span></label>
+          <label data-deposit><input type="radio" name="bayar" value="deposit"> <span>Deposit 50% dahulu</span></label>
+          <p class="kecil" data-hari-akhir hidden>Hari ini hari terakhir pendaftaran, jadi bayaran penuh sahaja.</p>
         </fieldset>
       </div>
 
@@ -316,7 +317,7 @@
       <div class="perangkap" aria-hidden="true"><label>Laman web <input name="laman" tabindex="-1" autocomplete="off"></label></div>
 
       <div class="pecahan" data-pecahan-borang aria-live="polite"></div>
-      <p class="kecil" data-untuk="keluarga">Yuran dan deposit yang sudah dibayar tidak dikembalikan. <span data-isi="bakiBayaran"></span></p>
+      <p class="kecil" data-untuk="keluarga">Yuran dan deposit yang sudah dibayar tidak dikembalikan. <span data-isi="bakiBayaran" data-deposit></span></p>
       <div class="medan semak"><label><input type="checkbox" name="setuju"> <span>Saya bersetuju maklumat ini digunakan untuk urusan program ini sahaja. <a href="#privasi">Notis privasi</a></span></label></div>
       <p class="salah" id="salah-hantar" role="alert"></p>
       <button class="btn emas penuh" type="submit" id="hantar">Hantar pendaftaran</button>
@@ -340,7 +341,7 @@
       <details><summary>Saya malu, rasa tak pandai solat. Boleh datang?</summary><p>Boleh. Tak perlu pandai dahulu baru boleh belajar. Dalam bengkel ada penerangan dan praktikal, dibimbing dengan lembut.</p></details>
       <details><summary>Dah lama solat dan pernah belajar. Perlu datang lagi?</summary><p>Alhamdulillah, dah pernah belajar. Ini peluang untuk semak semula dan praktik balik bersama bimbingan.</p></details>
       <details><summary>Berapa yuran dan apa yang termasuk?</summary><p>Dewasa 18 tahun ke atas RM 125 seorang. Berdua RM 120 seorang, 3 orang atau lebih RM 115 seorang. Kanak-kanak 6 hingga 13 tahun RM 89 seorang, 2 orang atau lebih RM 85 seorang. Boleh daftar anak sahaja. Umur 14 hingga 17 tahun tidak dibuka untuk sesi ini. Termasuk bengkel praktikal satu hari, minum pagi dan makan tengah hari<span data-perlu="termasukLain" hidden>, serta <span data-isi="termasukLain"></span></span>.</p></details>
-      <details><summary>Bagaimana cara bayar?</summary><p>Melalui transfer bank atau QR DuitNow. Butiran bayaran diberi oleh pasukan GNG melalui WhatsApp. Boleh bayar penuh atau deposit 50% dahulu. <span data-isi="bakiBayaran"></span></p></details>
+      <details><summary>Bagaimana cara bayar?</summary><p>Melalui transfer bank atau QR DuitNow. Butiran bayaran diberi oleh pasukan GNG melalui WhatsApp. <span data-deposit>Boleh bayar penuh atau deposit 50% dahulu.</span><span data-hari-akhir hidden>Hari terakhir pendaftaran: bayaran penuh sahaja.</span> <span data-isi="bakiBayaran" data-deposit></span></p></details>
       <details><summary>Saya guna kerusi roda, atau warga emas. Boleh hadir?</summary><p>Boleh. Dewan boleh diakses dengan kerusi roda. Kongsikan sedikit keadaan anda melalui WhatsApp supaya tempat duduk dapat disusun dengan selesa.</p></details>
       <details><summary>Ada sesi online atau rakaman?</summary><p>Tiada. Bengkel ini bersemuka sahaja kerana banyak latihan praktikal dan pergerakan perlu dilihat. Tiada rakaman.</p></details>
       <details><summary>Dah daftar tetapi tak dapat hadir?</summary><p>Yuran dan deposit yang sudah dibayar tidak dikembalikan. Kalau nak gantikan dengan orang lain, hubungi kami di WhatsApp secepat mungkin.</p></details>
