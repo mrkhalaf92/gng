@@ -172,10 +172,9 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 .kata blockquote{color:var(--tajuk);font:italic 600 1.25rem/1.5 Lora,Georgia,serif;text-wrap:pretty}
 .kata figcaption{margin-top:.5rem;color:var(--samar)}
 .staff .kecil{margin:.9rem 0 0}
-.penganjur{display:grid;gap:.5rem;padding-top:0!important}
 .orang{display:flex;gap:1rem;align-items:center;margin-bottom:1rem}.orang img{width:84px;height:84px;object-fit:cover;border-radius:50%}.orang p{margin:0}
 blockquote{margin:0}
-@media(min-width:680px){.staff{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(1.75rem,5vw,4rem)}.staff{align-items:center}.staff>img{aspect-ratio:4/5;object-position:42% 50%}.penganjur{grid-template-columns:1fr 1fr;gap:4rem;align-items:start}}
+@media(min-width:680px){.staff{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(1.75rem,5vw,4rem)}.staff{align-items:center}.staff>img{aspect-ratio:4/5;object-position:42% 50%}}
 
 fieldset{border:0;padding:0;margin:0;min-width:0}
 .pilih-jenis{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin:1.5rem 0}
@@ -215,6 +214,16 @@ summary{padding:1.05rem 2rem 1.05rem 0;font-weight:650;color:var(--tajuk);cursor
 summary::-webkit-details-marker{display:none}
 summary::after{content:"+";position:absolute;right:.25rem;top:.75rem;font:500 1.6rem/1.2 Montserrat,sans-serif;color:var(--aksen)}
 [open]>summary::after{content:"–"}
+main>#soalan{background:#fff}
+#soalan h2{max-width:17em;margin-inline:auto;text-align:center}
+#soalan .eyebrow{max-width:none;text-align:center;text-transform:uppercase;letter-spacing:.1em}
+#soalan .eyebrow::before,#soalan .eyebrow::after{content:"";display:inline-block;width:9px;height:9px;margin:0 .85rem .1em;background:currentColor;transform:rotate(45deg)}
+.faq{display:grid;gap:.85rem;max-width:62rem;margin:2.25rem auto 0}
+.faq details{border:1.5px solid var(--garis);border-radius:16px}
+.faq summary{padding:1.15rem 3.5rem 1.15rem 1.4rem;font-weight:700;line-height:1.45}
+.faq summary::after,.faq [open]>summary::after{content:"";right:1.6rem;top:50%;width:9px;height:9px;margin-top:-7px;border:solid var(--tajuk);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);transition:transform .2s}
+.faq [open]>summary::after{margin-top:-2px;transform:rotate(225deg)}
+.faq p{max-width:none;margin:0;padding:0 1.4rem 1.25rem}
 .penutup{border-top:1px solid var(--garis)}
 footer{padding:0 0 7rem;font-size:1rem}
 footer details{margin-bottom:1.5rem}
