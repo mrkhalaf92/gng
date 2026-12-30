@@ -247,3 +247,18 @@ footer details{margin-bottom:1.5rem}
 .lekat.sorok{transform:translateY(110%);visibility:hidden}
 @media(min-width:900px){.lekat{display:none}footer{padding-bottom:3rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+/* Telefon: skala lebih kecil, jenis font sama. Medan borang kekal 16px supaya iPhone tak zoom sendiri */
+@media(max-width:600px){
+html{font-size:93.75%}
+body{line-height:1.6}
+h1{font-size:1.7rem}h2{font-size:1.5rem}h3{font-size:1.12rem}
+.hero-teks>.soalan-anak{font-size:1.35rem;margin-top:1.5rem}
+.papan{font-size:clamp(1.3rem,6.2vw,1.8rem);margin-bottom:1.4rem}.papan span{font-size:.9rem}
+.penyataan{font-size:1rem}
+.kad h2,#berjaya h3{font-size:1.4rem}
+.dua h3,.tentatif h3,.kira h3{font-size:1.25rem}
+.reel-dewasa h2,.reel-anak h2{font-size:1.85rem}
+.angka-kad b{font-size:2.8rem;min-height:3.5rem}.angka-kad .ayat{font-size:1.35rem}
+main>section{padding-block:2.75rem}
+input:not([type=checkbox]):not([type=radio]),select,textarea{font-size:16px}
+}
