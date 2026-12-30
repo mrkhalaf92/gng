@@ -11,10 +11,10 @@
 Kalau `Code.gs` diubah kemudian: Deploy > Manage deployments > Edit > **New version**, supaya URL kekal sama.
 
 ## 2. Naikkan page (Netlify)
-Page live: https://usolli30jan.netlify.app
+Page live: https://usolli31jan.netlify.app
 
 1. Hasilkan satu fail: `python3 alat/satu-fail.py index.html-siap URL_GAMBAR_SHARE`, kemudian namakan hasilnya `index.html`. CSS, gambar, font dan skrip semua ada di dalam.
-2. Netlify > project `usolli30jan` > Deploys, dan upload `index.html` itu. Jangan buat project baru, sebab link akan berubah.
+2. Netlify > project `usolli31jan` > Deploys, dan upload `index.html` itu. Jangan buat project baru, sebab link akan berubah.
 3. Project configuration > General > Visitor access > Project visibility mesti **Public**.
 
 Pelan percuma ada 300 kredit sebulan dan setiap upload guna 15. Bila kredit habis, page dihentikan sampai bulan berikutnya.

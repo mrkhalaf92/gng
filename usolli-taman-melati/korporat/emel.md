@@ -21,7 +21,7 @@ Tarikh tutup: 25 Januari 2027
 Bengkel ini 80% praktikal, dari wuduk sampai salam. Peserta buat sendiri, dan fasilitator betulkan pergerakan mereka di situ juga. Kami kaitkan latihan ini dengan amanah, disiplin dan fokus semasa bekerja.
 
 Untuk mendaftar, isi bilangan kakitangan di pautan ini dan kami akan hubungi tuan/puan dengan sebut harga:
-https://usolli30jan.netlify.app/?utm_source=Emel#staff-anda
+https://usolli31jan.netlify.app/?utm_source=Emel#staff-anda
 
 Risalah satu halaman disertakan untuk edaran dalaman. Kalau urusan latihan dikendalikan oleh unit lain, mohon panjangkan emel ini kepada mereka.
 
@@ -48,7 +48,7 @@ Staf belajar semula solat secara praktikal, dari wuduk sampai salam. Fasilitator
 Yurannya RM 115 seorang bagi 3 orang ke atas, termasuk makan dan Kit Peserta. Untuk 10 staf, jumlahnya RM 1,150.
 
 Isi bilangan staf di sini sebelum 25 Januari 2027 dan kami hantar sebut harga:
-https://usolli30jan.netlify.app/?utm_source=Emel#staff-anda
+https://usolli31jan.netlify.app/?utm_source=Emel#staff-anda
 
 Butiran penuh ada dalam PDF yang disertakan. Tuan/puan boleh panjangkan terus kepada pihak HR.
 
