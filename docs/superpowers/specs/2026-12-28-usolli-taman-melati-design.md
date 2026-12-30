@@ -51,7 +51,7 @@ Gambar kanak-kanak digunakan selepas pengguna mengesahkan kebenaran ibu bapa. Ga
 Google Apps Script dengan Google Sheet **private** (bukan Publish to Web), sama jenis seperti page asal.
 
 - Semak semua medan, umur 6 hingga 13, had panjang teks, dan kira semula yuran. Angka dari browser diabaikan.
-- `LockService` semasa semak kapasiti dan simpan. Had 300 dewasa dan 100 kanak-kanak. Pendaftaran keluarga memegang tempat sehingga statusnya "Batal".
+- `LockService` semasa semak kapasiti dan simpan. Had 200 dewasa dan 100 kanak-kanak. Pendaftaran keluarga memegang tempat sehingga statusnya "Batal".
 - Page boleh minta status buka atau penuh sahaja. Tiada endpoint yang memulangkan data peserta.
 - ID pendaftaran dari browser menghalang rekod berganda bila orang tekan dua kali atau cuba semula.
 - Teks yang bermula dengan `=`, `+`, `-`, `@` dijadikan teks biasa. Ada medan perangkap untuk bot.

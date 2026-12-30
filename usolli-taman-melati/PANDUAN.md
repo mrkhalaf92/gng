@@ -24,7 +24,7 @@ Buat satu pendaftaran keluarga dan satu jabatan dari telefon. Semak Sheet dan Wh
 
 ## 4. Kerja harian dalam Sheet
 - **Pendaftaran:** tukar Status kepada `Batal` untuk lepaskan tempat. Status lain, contohnya `Deposit` atau `Lunas`, untuk rekod sendiri.
-- **Jabatan:** tempat hanya ditolak daripada 300 bila Status ditulis `Sah`.
+- **Jabatan:** tempat hanya ditolak daripada 200 bila Status ditulis `Sah`.
 - Jangan tukar nama tab atau tajuk lajur.
 
 ## 5. Link untuk setiap saluran

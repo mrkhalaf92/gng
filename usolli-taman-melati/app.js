@@ -131,7 +131,7 @@
     $$('[data-untuk]').forEach(function (e) { e.hidden = e.dataset.untuk !== j; });
     if (j === 'keluarga') pecahan(pb, bil.dewasa, bil.kanak, F.bayar.value === 'deposit' ? 'Bayar sekarang (50%)' : '');
     else {
-      var s = Number(F.staff.value); pecahan(pb, s > 0 && s <= 300 && s % 1 === 0 ? s : 0, 0, '', ' staff');
+      var s = Number(F.staff.value); pecahan(pb, s > 0 && s <= 200 && s % 1 === 0 ? s : 0, 0, '', ' staff');
       if (pb.children.length > 1) pb.appendChild(el('p', null, 'Anggaran sahaja. Sebut harga rasmi akan dihantar oleh pasukan kami.'));
       else pb.firstChild.textContent = 'Isi bilangan staff untuk nampak anggaran.';
     }
@@ -157,7 +157,7 @@
     uji(F.wa, waSah(F.wa.value), SALAH_WA);
     var em = F.emel.value.trim();
     uji(F.emel, em ? /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em) : !jb, em ? 'Semak alamat emel ini.' : 'Isi emel untuk kami hantar sebut harga.');
-    if (jb) { var s = Number(F.staff.value); uji(F.staff, s >= 1 && s <= 300 && s % 1 === 0, 'Isi bilangan staff, 1 hingga 300.'); }
+    if (jb) { var s = Number(F.staff.value); uji(F.staff, s >= 1 && s <= 200 && s % 1 === 0, 'Isi bilangan staff, 1 hingga 200.'); }
     else {
       $$('.peserta [data-p]').forEach(function (i) {
         var p = i.dataset.p;

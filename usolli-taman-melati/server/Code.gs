@@ -5,7 +5,7 @@
 var TETAPAN_SERVER = {
   TUTUP: '2027-01-25T23:59:59+08:00',
   PADAM_SELEPAS: '2027-04-30T23:59:59+08:00', // 90 hari selepas program
-  HAD_DEWASA: 300,
+  HAD_DEWASA: 200,
   HAD_KANAK: 100,
   MAKS_SEKALI: 20,      // setiap kategori, setiap borang
   MAKS_SETIAP_NOMBOR: 3 // pendaftaran aktif

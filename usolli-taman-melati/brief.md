@@ -22,7 +22,7 @@ Satu page, satu tindakan: pengunjung daftar dan bayar untuk bengkel solat.
 | Perkara | Dewasa | Kanak-kanak |
 |---|---|---|
 | Ruang | Dewan | Dewan solat |
-| Kapasiti | 300 orang | 100 orang |
+| Kapasiti | 200 orang | 100 orang |
 | Umur | Dewasa, muslimin dan muslimat | 6 hingga 13 tahun |
 | Masa | 8.30 pagi – 4.30 petang | 8.30 pagi – 4.30 petang |
 
@@ -86,7 +86,7 @@ Peraturan borang:
 - Jumlah yuran dipaparkan dan berubah serta-merta bila bilangan ditukar
 - Kira semula jumlah di server, jangan percaya angka dari browser
 - Minta sekurang-kurangnya seorang ibu bapa atau penjaga sebagai pendaftar untuk setiap kanak-kanak
-- Tutup pendaftaran setiap kategori bila kapasiti penuh (300 dan 100)
+- Tutup pendaftaran setiap kategori bila kapasiti penuh (200 dan 100)
 - Jangan minta nombor kad pengenalan
 - Simpan data di tempat yang tidak boleh dibuka oleh orang awam
 
@@ -265,7 +265,7 @@ Pakaian yang selesa dan menutup aurat. Muslimat bawa telekung. [TAMBAHAN]
 
 **Tajuk:** Jom luangkan satu hari untuk solat kita
 
-Tempat terhad kepada 300 dewasa dan 100 kanak-kanak.
+Tempat terhad kepada 200 dewasa dan 100 kanak-kanak.
 
 [TARIKH] · 8.30 pagi – 4.30 petang · Masjid Salahuddin Al-Ayyubi, Taman Melati
 

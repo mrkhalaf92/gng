@@ -57,13 +57,14 @@ test('kapasiti kanak-kanak: tepat 100 boleh, lebih ditolak, Batal melepaskan tem
   assert.equal(s.post(org(0, 10)).ok, true);
 });
 test('jabatan: hanya status Sah memegang tempat', () => {
-  const s = sedia(), r = s.post(jab(300));
-  assert.deepEqual([r.ok, r.rujukan, r.jumlah], [true, 'TMJ-0001', 34500]);
+  const s = sedia(), r = s.post(jab(200));
+  assert.deepEqual([r.ok, r.rujukan, r.jumlah], [true, 'TMJ-0001', 23000]);
   assert.equal(s.post(org(1, 0)).ok, true);
   const t = s.tabs.Jabatan.rows; t[1][t[0].indexOf('Status')] = 'Sah';
   assert.equal(s.post(org(1, 0)).ok, false);
   assert.equal(s.post({ ...jab(5), emel: '' }).ok, false);
   assert.equal(s.post(jab(0)).ok, false);
+  assert.equal(s.post(jab(201)).ok, false);
 });
 test('formula dijadikan teks', () => {
   const s = sedia();
