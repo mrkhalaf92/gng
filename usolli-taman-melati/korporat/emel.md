@@ -1,10 +1,10 @@
-# Emel hebahan: hantar kakitangan ke Bengkel Usolli, 30 Januari 2027
+# Emel hebahan: hantar kakitangan ke Bengkel Usolli, 31 Januari 2027
 
-Lampiran: Bengkel-Usolli-Untuk-Kakitangan-30-Jan-2027.pdf
+Lampiran: Bengkel-Usolli-Untuk-Kakitangan-31-Jan-2027.pdf
 
 ## Versi A: jabatan dan agensi kerajaan
 
-Subjek: Jemputan menghantar kakitangan ke Bengkel Solat Sempurna, 30 Januari 2027
+Subjek: Jemputan menghantar kakitangan ke Bengkel Solat Sempurna, 31 Januari 2027
 
 Assalamualaikum dan salam sejahtera,
 
@@ -12,7 +12,7 @@ Tuan/Puan,
 
 Kami dari Geng Ngaji Global ingin menjemput pihak tuan/puan menghantar kakitangan Muslim ke Bengkel Solat Sempurna (Usolli).
 
-Tarikh: 30 Januari 2027 (Sabtu)
+Tarikh: 31 Januari 2027 (Ahad)
 Masa: 8.30 pagi hingga 4.30 petang
 Tempat: Masjid Salahuddin Al-Ayyubi, Taman Melati, Kuala Lumpur
 Yuran: RM 115 seorang bagi 3 orang ke atas, termasuk makan dan Kit Peserta
@@ -35,13 +35,13 @@ Jika tidak mahu menerima emel daripada kami lagi, balas "Berhenti" dan kami akan
 
 ## Versi B: syarikat swasta
 
-Subjek: Bengkel solat sehari untuk staf Muslim, 30 Januari di Taman Melati
+Subjek: Bengkel solat sehari untuk staf Muslim, 31 Januari di Taman Melati
 
 Assalamualaikum dan salam sejahtera,
 
 Tuan/Puan,
 
-Kalau syarikat tuan/puan sedang mencari program untuk staf Muslim pada awal tahun, kami ada satu bengkel sehari pada Sabtu, 30 Januari 2027 di Masjid Salahuddin Al-Ayyubi, Taman Melati, Kuala Lumpur.
+Kalau syarikat tuan/puan sedang mencari program untuk staf Muslim pada awal tahun, kami ada satu bengkel sehari pada Ahad, 31 Januari 2027 di Masjid Salahuddin Al-Ayyubi, Taman Melati, Kuala Lumpur.
 
 Staf belajar semula solat secara praktikal, dari wuduk sampai salam. Fasilitator tengok dan betulkan pergerakan mereka di situ juga. Kami kaitkan latihan ini dengan amanah, disiplin dan fokus di tempat kerja.
 

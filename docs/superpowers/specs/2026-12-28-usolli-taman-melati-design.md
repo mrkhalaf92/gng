@@ -68,7 +68,7 @@ Google Apps Script dengan Google Sheet **private** (bukan Publish to Web), sama 
 
 Semua fakta sesi duduk dalam satu fail tetapan. Seksyen, soalan atau pixel yang belum ada maklumat disembunyikan automatik.
 
-**Sudah disahkan:** Sabtu 30 Januari 2027. Pendaftaran tutup 25 Januari 2027, 11.59 malam. WhatsApp: Ust Khalaf 018-202 7396 (utama) dan Ust Ridzwan 017-884 6727. Pautan `?c=ridzwan` menjadikan Ust Ridzwan yang utama.
+**Sudah disahkan:** Ahad 31 Januari 2027. Pendaftaran tutup 25 Januari 2027, 11.59 malam. WhatsApp: Ust Khalaf 018-202 7396 (utama) dan Ust Ridzwan 017-884 6727. Pautan `?c=ridzwan` menjadikan Ust Ridzwan yang utama.
 
 **Wajib sebelum live:** URL Apps Script. Selagi kosong, borang tidak menerima pendaftaran dan pengunjung diarah ke WhatsApp.
 
